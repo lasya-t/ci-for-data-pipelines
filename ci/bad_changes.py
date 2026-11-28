@@ -18,7 +18,7 @@ CHANGES = {
     "no change": [],
     "keywords in capitals, trailing spaces": [
         ("models/marts/customer_revenue.sql", "group by customer_id, region", "GROUP BY customer_id, region   ")],
-    "join customers on region instead of id (fan-out)": [
+    "join condition widened, rows fan out": [
         ("models/marts/fct_orders.sql", "on o.customer_id = c.customer_id",
          "on o.customer_id = c.customer_id or c.region = 'north'")],
     "status no longer lower-cased upstream": [
