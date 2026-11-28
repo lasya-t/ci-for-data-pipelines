@@ -15,7 +15,6 @@ def test_local_ci_passes(tmp_path):
 def test_every_bad_change_is_stopped():
     p = subprocess.run([sys.executable, "ci/bad_changes.py"], cwd=ROOT, capture_output=True, text=True)
     lines = p.stdout.splitlines()[1:]
-    stopped = {ln.split("  ")[0].strip(): ("lint" in ln.split()[-6:] or "build" in ln) for ln in lines}
     assert len(lines) == 7
     for ln in lines:
         if ln.startswith("no change"):
