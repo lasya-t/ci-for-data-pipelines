@@ -1,0 +1,32 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - run: sqlfluff lint warehouse/models warehouse/tests
+
+  build:
+    runs-on: ubuntu-latest
+    needs: lint
+    env:
+      DBT_PROFILES_DIR: warehouse
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      # seeds, models, contracts and tests, in dependency order; any failure fails the pull request
+      - run: dbt build --project-dir warehouse --no-use-colors
+      - run: pytest -q
