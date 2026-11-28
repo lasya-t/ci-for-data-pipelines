@@ -1,0 +1,5 @@
+dbt-duckdb>=1.8
+sqlfluff>=3.0
+sqlfluff-templater-dbt>=3.0
+pyyaml>=6
+pytest>=8.0
