@@ -1,0 +1,15 @@
+[sqlfluff]
+dialect = duckdb
+templater = jinja
+max_line_length = 110
+# layout and naming rules; the CI job fails on any violation
+rules = core
+
+[sqlfluff:templater:jinja]
+apply_dbt_builtins = True
+
+[sqlfluff:rules:capitalisation.keywords]
+capitalisation_policy = lower
+
+[sqlfluff:rules:capitalisation.functions]
+extended_capitalisation_policy = lower

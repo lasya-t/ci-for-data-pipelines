@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_orders
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: status
+        tests:
+          - accepted_values:
+              arguments:
+                values: [completed, cancelled, pending]
+  - name: fct_orders
+    config:
+      contract: {enforced: true}
+    columns:
+      - {name: order_id, data_type: integer, tests: [unique, not_null]}
+      - {name: customer_id, data_type: integer, tests: [not_null]}
+      - {name: ordered_at, data_type: timestamp}
+      - {name: status, data_type: varchar}
+      - {name: amount_usd, data_type: double}
+      - {name: plan_name, data_type: varchar}
+      - {name: region, data_type: varchar}
+  - name: customer_revenue
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]

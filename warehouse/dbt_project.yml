@@ -1,0 +1,13 @@
+name: telecom
+version: "1.0.0"
+profile: telecom
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+target-path: "target"
+models:
+  telecom:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
