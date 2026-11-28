@@ -20,3 +20,4 @@ warehouse/target/
 warehouse/logs/
 logs/
 warehouse/dbt_packages/
+warehouse/.user.yml
